@@ -211,6 +211,33 @@
     .calc-results { margin: 0.2rem 0 0; }
     .calc-error { color: var(--red); font-weight: 650; margin: 0.4rem 0 0; }
 
+    .wd-year {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem 0.75rem;
+      align-items: baseline;
+      padding: 0.4rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+      min-width: 0;
+    }
+    .wd-year:first-child { border-top: 0; padding-top: 0.1rem; }
+    .wd-year .lbl { color: var(--muted); }
+    .wd-year .amt {
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--green-deep);
+    }
+    .wd-years { margin: 0.7rem 0 0; }
+    .calc-field .hint {
+      display: block;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0.3rem 0 0;
+    }
+
     .chart-wrap { margin: 0 0 0.85rem; min-width: 0; }
     .chart-wrap svg { display: block; width: 100%; height: auto; }
     .chart-caption { color: var(--muted); font-size: 0.9rem; margin: 0.35rem 0 0; }
@@ -361,6 +388,7 @@
         <a href="#year-by-year">Year by year</a>
         <a href="#projection">What it could look like</a>
         <a href="#calculator">Compound calculator</a>
+        <a href="#withdrawal">Withdrawal calculator</a>
       </nav>
     </header>
 
@@ -1316,6 +1344,114 @@
       </div>
     </section>
 
+    <section class="panel" id="withdrawal">
+      <div class="panel-head"><h2>Withdrawal calculator</h2></div>
+      <p>This shows how a starting balance could change if a monthly withdrawal is taken out, for example in retirement. Each month the balance grows first, then the withdrawal is taken out. Withdrawals from a Stocks and Shares ISA are tax-free.</p>
+      <form id="wd-form" action="javascript:void(0)">
+        <div class="calc-field">
+          <label for="wd-start">Starting balance (£)</label>
+          <input id="wd-start" name="start" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="128610">
+          <span class="hint">This starts from the 10-year illustration at 8% a year with £250 a month, rounded to £128,610. You can change it.</span>
+        </div>
+        <div class="calc-field">
+          <label for="wd-monthly">Monthly withdrawal (£)</label>
+          <input id="wd-monthly" name="monthly" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="500">
+        </div>
+        <div class="calc-field">
+          <label for="wd-rate">Yearly growth rate (%)</label>
+          <input id="wd-rate" name="rate" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="5">
+        </div>
+        <div class="calc-field">
+          <label for="wd-increase">Increase withdrawal each year by (%)</label>
+          <input id="wd-increase" name="increase" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="0">
+        </div>
+      </form>
+      <div class="calc-results" id="wd-results">
+        <div class="metrics">
+          <div class="metric">
+            <div class="l">How long it lasts</div>
+            <div class="n" id="wd-lasts">Lasts 40+ years</div>
+          </div>
+          <div class="metric">
+            <div class="l">Total withdrawn</div>
+            <div class="n" id="wd-withdrawn">£240,000.00</div>
+            <div class="d" id="wd-withdrawn-detail">Over 40 years</div>
+          </div>
+          <div class="metric">
+            <div class="l" id="wd-remaining-label">Balance after 40 years</div>
+            <div class="n" id="wd-remaining">£164,150.65</div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="wd-chart">
+      <svg viewBox="0 0 320 170" role="img" aria-label="Illustrated balance at the end of each year, for 40 years.">
+        <line x1="50" y1="142.0" x2="312" y2="142.0" stroke="#e4d6c3" stroke-width="1"/>
+        <text x="46" y="145.0" text-anchor="end" font-size="8" fill="#5c665e">£0</text>
+        <line x1="50" y1="98.7" x2="312" y2="98.7" stroke="#e4d6c3" stroke-width="1"/>
+        <text x="46" y="101.7" text-anchor="end" font-size="8" fill="#5c665e">£60k</text>
+        <line x1="50" y1="55.3" x2="312" y2="55.3" stroke="#e4d6c3" stroke-width="1"/>
+        <text x="46" y="58.3" text-anchor="end" font-size="8" fill="#5c665e">£120k</text>
+        <line x1="50" y1="12.0" x2="312" y2="12.0" stroke="#e4d6c3" stroke-width="1"/>
+        <text x="46" y="15.0" text-anchor="end" font-size="8" fill="#5c665e">£180k</text>
+        <polyline fill="none" stroke="#143528" stroke-width="2" points="50.0,49.1 56.5,48.9 63.1,48.7 69.7,48.4 76.2,48.2 82.8,47.9 89.3,47.7 95.8,47.4 102.4,47.1 109.0,46.8 115.5,46.4 122.1,46.1 128.6,45.7 135.2,45.4 141.7,45.0 148.2,44.5 154.8,44.1 161.3,43.6 167.9,43.1 174.4,42.6 181.0,42.1 187.6,41.5 194.1,40.9 200.6,40.3 207.2,39.7 213.8,39.0 220.3,38.3 226.9,37.5 233.4,36.7 239.9,35.9 246.5,35.0 253.1,34.1 259.6,33.1 266.1,32.1 272.7,31.0 279.2,29.9 285.8,28.8 292.4,27.5 298.9,26.2 305.4,24.9 312.0,23.4"/>
+        <text x="50.0" y="162" text-anchor="middle" font-size="8" fill="#5c665e">Start</text>
+        <text x="115.5" y="162" text-anchor="middle" font-size="8" fill="#5c665e">10 yrs</text>
+        <text x="181.0" y="162" text-anchor="middle" font-size="8" fill="#5c665e">20 yrs</text>
+        <text x="246.5" y="162" text-anchor="middle" font-size="8" fill="#5c665e">30 yrs</text>
+        <text x="312.0" y="162" text-anchor="middle" font-size="8" fill="#5c665e">40 yrs</text>
+      </svg>
+      <p class="chart-caption">Illustrated balance at the end of each year. The money is still there after 40 years, and the balance has grown.</p>
+        </div>
+        <h3 class="sub">Year-by-year balance</h3>
+        <div class="wd-years" id="wd-years">
+        <div class="wd-year"><span class="lbl">After 1 year</span><span class="amt">£128,904.21</span></div>
+        <div class="wd-year"><span class="lbl">After 2 years</span><span class="amt">£129,213.13</span></div>
+        <div class="wd-year"><span class="lbl">After 3 years</span><span class="amt">£129,537.50</span></div>
+        <div class="wd-year"><span class="lbl">After 4 years</span><span class="amt">£129,878.09</span></div>
+        <div class="wd-year"><span class="lbl">After 5 years</span><span class="amt">£130,235.70</span></div>
+        <div class="wd-year"><span class="lbl">After 6 years</span><span class="amt">£130,611.20</span></div>
+        <div class="wd-year"><span class="lbl">After 7 years</span><span class="amt">£131,005.47</span></div>
+        <div class="wd-year"><span class="lbl">After 8 years</span><span class="amt">£131,419.46</span></div>
+        <div class="wd-year"><span class="lbl">After 9 years</span><span class="amt">£131,854.14</span></div>
+        <div class="wd-year"><span class="lbl">After 10 years</span><span class="amt">£132,310.56</span></div>
+        <div class="wd-year"><span class="lbl">After 11 years</span><span class="amt">£132,789.80</span></div>
+        <div class="wd-year"><span class="lbl">After 12 years</span><span class="amt">£133,293.00</span></div>
+        <div class="wd-year"><span class="lbl">After 13 years</span><span class="amt">£133,821.36</span></div>
+        <div class="wd-year"><span class="lbl">After 14 years</span><span class="amt">£134,376.14</span></div>
+        <div class="wd-year"><span class="lbl">After 15 years</span><span class="amt">£134,958.66</span></div>
+        <div class="wd-year"><span class="lbl">After 16 years</span><span class="amt">£135,570.30</span></div>
+        <div class="wd-year"><span class="lbl">After 17 years</span><span class="amt">£136,212.53</span></div>
+        <div class="wd-year"><span class="lbl">After 18 years</span><span class="amt">£136,886.86</span></div>
+        <div class="wd-year"><span class="lbl">After 19 years</span><span class="amt">£137,594.92</span></div>
+        <div class="wd-year"><span class="lbl">After 20 years</span><span class="amt">£138,338.38</span></div>
+        <div class="wd-year"><span class="lbl">After 21 years</span><span class="amt">£139,119.01</span></div>
+        <div class="wd-year"><span class="lbl">After 22 years</span><span class="amt">£139,938.67</span></div>
+        <div class="wd-year"><span class="lbl">After 23 years</span><span class="amt">£140,799.31</span></div>
+        <div class="wd-year"><span class="lbl">After 24 years</span><span class="amt">£141,702.99</span></div>
+        <div class="wd-year"><span class="lbl">After 25 years</span><span class="amt">£142,651.85</span></div>
+        <div class="wd-year"><span class="lbl">After 26 years</span><span class="amt">£143,648.15</span></div>
+        <div class="wd-year"><span class="lbl">After 27 years</span><span class="amt">£144,694.27</span></div>
+        <div class="wd-year"><span class="lbl">After 28 years</span><span class="amt">£145,792.70</span></div>
+        <div class="wd-year"><span class="lbl">After 29 years</span><span class="amt">£146,946.04</span></div>
+        <div class="wd-year"><span class="lbl">After 30 years</span><span class="amt">£148,157.06</span></div>
+        <div class="wd-year"><span class="lbl">After 31 years</span><span class="amt">£149,428.62</span></div>
+        <div class="wd-year"><span class="lbl">After 32 years</span><span class="amt">£150,763.76</span></div>
+        <div class="wd-year"><span class="lbl">After 33 years</span><span class="amt">£152,165.66</span></div>
+        <div class="wd-year"><span class="lbl">After 34 years</span><span class="amt">£153,637.66</span></div>
+        <div class="wd-year"><span class="lbl">After 35 years</span><span class="amt">£155,183.25</span></div>
+        <div class="wd-year"><span class="lbl">After 36 years</span><span class="amt">£156,806.12</span></div>
+        <div class="wd-year"><span class="lbl">After 37 years</span><span class="amt">£158,510.14</span></div>
+        <div class="wd-year"><span class="lbl">After 38 years</span><span class="amt">£160,299.36</span></div>
+        <div class="wd-year"><span class="lbl">After 39 years</span><span class="amt">£162,178.04</span></div>
+        <div class="wd-year"><span class="lbl">After 40 years</span><span class="amt">£164,150.65</span></div>
+        </div>
+      </div>
+      <p class="calc-error" id="wd-error" hidden></p>
+      <div class="callout">
+        <strong>This is only an illustration, not a forecast or advice.</strong>
+        Past performance does not guarantee future returns. These figures are not a recommendation to buy, sell, or change anything.
+      </div>
+    </section>
+
     <section class="panel" id="about">
       <div class="panel-head"><h2>About these figures</h2></div>
       <p>Figures as at 29 Nov 2026, from Trading 212 statements. A separate household Stocks ISA, invested in Vanguard S&amp;P 500 Acc, was worth £12,635.59 on 31 October 2026. It is not included in the figures on this page.</p>
@@ -1335,7 +1471,7 @@
   </div>
 
   <script>
-  var SITE_VERSION = "2026-11-30-4";
+  var SITE_VERSION = "2026-11-30-5";
   var PAGE_URL = "https://kk544nmsbt-sudo.github.io/stocks-isa/";
 
   function gbp(n) {
@@ -1437,6 +1573,183 @@
   document.getElementById("calc-form").addEventListener("submit", function (e) {
     e.preventDefault();
     updateCalculator();
+  });
+
+
+  function durationText(months, stillGoing) {
+    if (stillGoing) return "Lasts 40+ years";
+    if (!months || months <= 0) return "The money does not last a month";
+    var y = Math.floor(months / 12);
+    var mo = months % 12;
+    function yearsLabel(n) { return n === 1 ? "1 year" : n + " years"; }
+    function monthsLabel(n) { return n === 1 ? "1 month" : n + " months"; }
+    if (y === 0) return "Lasts " + monthsLabel(mo);
+    if (mo === 0) return "Lasts " + yearsLabel(y);
+    return "Lasts " + yearsLabel(y) + " and " + monthsLabel(mo);
+  }
+  function afterLabel(months) {
+    var y = Math.floor(months / 12);
+    var mo = months % 12;
+    function yearsLabel(n) { return n === 1 ? "1 year" : n + " years"; }
+    function monthsLabel(n) { return n === 1 ? "1 month" : n + " months"; }
+    if (y === 0) return "After " + monthsLabel(mo);
+    if (mo === 0) return "After " + yearsLabel(y);
+    return "After " + yearsLabel(y) + " and " + monthsLabel(mo);
+  }
+  function runWithdrawal(start, monthly, yearlyRatePct, increasePct) {
+    var maxMonths = 40 * 12;
+    var r = yearlyRatePct / 100;
+    var inc = increasePct / 100;
+    var g = r === 0 ? 1 : Math.pow(1 + r, 1 / 12);
+    var bal = start;
+    var w = monthly;
+    var total = 0;
+    var points = [{ months: 0, balance: start }];
+    var lasted = 0;
+    var stillGoing = false;
+    if (start <= 0) {
+      return { lasted: 0, stillGoing: false, total: 0, finalBalance: 0, points: points };
+    }
+    if (monthly === 0) {
+      for (var y = 1; y <= 40; y++) {
+        bal = start * Math.pow(g, y * 12);
+        points.push({ months: y * 12, balance: bal });
+      }
+      return { lasted: maxMonths, stillGoing: true, total: 0, finalBalance: bal, points: points };
+    }
+    for (var m = 1; m <= maxMonths; m++) {
+      bal = bal * g;
+      if (bal <= 0) {
+        bal = 0;
+        lasted = m - 1;
+        points.push({ months: m, balance: 0 });
+        break;
+      }
+      if (bal >= w) {
+        bal -= w;
+        total += w;
+      } else {
+        total += bal;
+        bal = 0;
+        lasted = m;
+        points.push({ months: m, balance: 0 });
+        break;
+      }
+      if (m % 12 === 0) {
+        points.push({ months: m, balance: bal });
+        if (inc) w = w * (1 + inc);
+      }
+      if (m === maxMonths) {
+        lasted = maxMonths;
+        stillGoing = bal > 0;
+      }
+    }
+    if (points[points.length - 1].months !== lasted && lasted > 0 && !stillGoing) {
+      points.push({ months: lasted, balance: 0 });
+    }
+    return { lasted: lasted, stillGoing: stillGoing, total: total, finalBalance: bal, points: points };
+  }
+  function withdrawalChart(points, stillGoing) {
+    if (!points || !points.length) return "";
+    var w = 320, h = 170, padL = 50, padR = 8, padT = 12, padB = 28;
+    var maxB = 0;
+    for (var i = 0; i < points.length; i++) if (points[i].balance > maxB) maxB = points[i].balance;
+    var ceil = 1000;
+    if (maxB <= 0) ceil = 1000;
+    else {
+      var step = maxB <= 20000 ? 5000 : maxB <= 50000 ? 10000 : maxB <= 200000 ? 20000 : 50000;
+      ceil = Math.ceil(maxB / step) * step;
+      if (ceil <= 0) ceil = step;
+    }
+    var maxM = Math.max(points[points.length - 1].months, 12);
+    function x(months) { return padL + (months / maxM) * (w - padL - padR); }
+    function y(v) { return padT + (1 - v / ceil) * (h - padT - padB); }
+    var pts = points.map(function (p) { return x(p.months).toFixed(1) + "," + y(p.balance).toFixed(1); }).join(" ");
+    var ticks = 4;
+    var grid = "";
+    for (var t = 0; t <= ticks; t++) {
+      var val = ceil * t / ticks;
+      var yy = y(val);
+      var label = val === 0 ? "£0" : (val >= 1000 ? "£" + Math.round(val / 1000) + "k" : "£" + Math.round(val));
+      grid += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#e4d6c3" stroke-width="1"/>';
+      grid += '<text x="' + (padL - 4) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end" font-size="8" fill="#5c665e">' + label + "</text>";
+    }
+    var xlab = "";
+    var yearMarks = [0];
+    var endYears = maxM / 12;
+    if (endYears <= 5) {
+      for (var k = 1; k <= Math.ceil(endYears); k++) yearMarks.push(k * 12);
+    } else {
+      var gap = endYears <= 20 ? 5 : 10;
+      for (var k2 = gap; k2 * 12 <= maxM + 1; k2 += gap) yearMarks.push(k2 * 12);
+      if (yearMarks[yearMarks.length - 1] !== maxM && maxM % 12 === 0) yearMarks.push(maxM);
+    }
+    for (var j = 0; j < yearMarks.length; j++) {
+      var mo = Math.min(yearMarks[j], maxM);
+      var lab = mo === 0 ? "Start" : (mo / 12) + (mo === 12 ? " yr" : " yrs");
+      xlab += '<text x="' + x(mo).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="8" fill="#5c665e">' + lab + "</text>";
+    }
+    var caption = stillGoing
+      ? "Illustrated balance at the end of each year. The money is still there after 40 years."
+      : "Illustrated balance at the end of each year, until the money runs out.";
+    return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Illustrated year-by-year balance.">' +
+      grid + '<polyline fill="none" stroke="#143528" stroke-width="2" points="' + pts + '"/>' + xlab +
+      "</svg><p class=\"chart-caption\">" + caption + "</p>";
+  }
+  function updateWithdrawal() {
+    var start = parseMoney(document.getElementById("wd-start").value);
+    var monthly = parseMoney(document.getElementById("wd-monthly").value);
+    var rate = parseMoney(document.getElementById("wd-rate").value);
+    var increase = parseMoney(document.getElementById("wd-increase").value);
+    var err = document.getElementById("wd-error");
+    var results = document.getElementById("wd-results");
+    function showError(msg) {
+      err.textContent = msg;
+      err.hidden = false;
+      results.hidden = true;
+    }
+    if (![start, monthly, rate, increase].every(function (n) { return isFinite(n); })) {
+      showError("Please enter a starting balance, monthly withdrawal, yearly rate and yearly increase.");
+      return;
+    }
+    if (start < 0 || monthly < 0) {
+      showError("Please enter amounts that are zero or more.");
+      return;
+    }
+    if (rate <= -100) {
+      showError("Please enter a yearly rate above -100%.");
+      return;
+    }
+    if (increase < 0) {
+      showError("Please enter a yearly increase of zero or more.");
+      return;
+    }
+    var result = runWithdrawal(start, monthly, rate, increase);
+    if (![result.total, result.finalBalance].every(function (n) { return isFinite(n); })) {
+      showError("Those figures are too large to show. Try a lower rate or withdrawal increase.");
+      return;
+    }
+    err.hidden = true;
+    results.hidden = false;
+    document.getElementById("wd-lasts").textContent = durationText(result.lasted, result.stillGoing);
+    document.getElementById("wd-withdrawn").textContent = gbp(result.total);
+    document.getElementById("wd-withdrawn-detail").textContent = result.stillGoing ? "Over 40 years" : (result.lasted > 0 ? "Until the money runs out" : "No withdrawals taken");
+    document.getElementById("wd-remaining-label").textContent = result.stillGoing ? "Balance after 40 years" : "Remaining balance";
+    document.getElementById("wd-remaining").textContent = gbp(result.finalBalance);
+    document.getElementById("wd-chart").innerHTML = withdrawalChart(result.points, result.stillGoing);
+    var list = result.points.filter(function (p) { return p.months > 0; });
+    document.getElementById("wd-years").innerHTML = list.map(function (p) {
+      return '<div class="wd-year"><span class="lbl">' + afterLabel(p.months) + '</span><span class="amt">' + gbp(p.balance) + "</span></div>";
+    }).join("");
+  }
+  ["wd-start", "wd-monthly", "wd-rate", "wd-increase"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", updateWithdrawal);
+    el.addEventListener("change", updateWithdrawal);
+  });
+  document.getElementById("wd-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    updateWithdrawal();
   });
 
   (function () {
