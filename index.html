@@ -184,6 +184,33 @@
       color: #fffaf3;
     }
 
+    .calc-field { margin: 0 0 0.85rem; min-width: 0; }
+    .calc-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+      color: var(--green-deep);
+    }
+    .calc-field input {
+      width: 100%;
+      font: inherit;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      padding: 0.75rem 0.85rem;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      min-height: 3.1rem;
+    }
+    .calc-field input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+    .calc-results { margin: 0.2rem 0 0; }
+    .calc-error { color: var(--red); font-weight: 650; margin: 0.4rem 0 0; }
+
     .chart-wrap { margin: 0 0 0.85rem; min-width: 0; }
     .chart-wrap svg { display: block; width: 100%; height: auto; }
     .chart-caption { color: var(--muted); font-size: 0.9rem; margin: 0.35rem 0 0; }
@@ -333,6 +360,7 @@
         <a href="#each-month">Each month</a>
         <a href="#year-by-year">Year by year</a>
         <a href="#projection">What it could look like</a>
+        <a href="#calculator">Compound calculator</a>
       </nav>
     </header>
 
@@ -1007,7 +1035,7 @@
 
     <section class="panel" id="projection">
       <div class="panel-head"><h2>What it could look like</h2></div>
-      <p>This starts from the 29 November 2026 value of £38,579.19 and adds a planned £250 at the start of each month from December 2026, with the pot then growing over the month. The 25.7% figure is the past yearly rate on this account: it is the rate that, given the dates money went in and came out since 28 February 2023, grows those amounts to today’s value. The 5% and 8% figures are plain comparison rates, not rates taken from the account. Choose a time period below.</p>
+      <p>This starts from the 29 November 2026 value of £38,579.19 and adds a planned £250 at the start of each month from December 2026, with the pot then growing over the month. The 25.7% figure is the past yearly rate on this account: it is the rate that, given the dates money went in and came out since 28 February 2023, grows those amounts to today’s value. The 5% to 15% figures are plain comparison rates, not rates taken from the account. Choose a time period below.</p>
       <div class="segments" id="horizon-tabs" role="group" aria-label="Choose a time period">
       <button type="button" data-h="1" aria-pressed="false">1 year</button>
       <button type="button" data-h="5" aria-pressed="true">5 years</button>
@@ -1015,17 +1043,71 @@
     </div>
       <div id="proj-list">
       <div data-horizon-panel="1" hidden>
-      <article class="proj"><h3>5% a year (lower)</h3>
+      <article class="proj"><h3>5% a year</h3>
         <dl class="proj-facts">
           <div><dt>Illustrated value</dt><dd>£43,588.79</dd></div>
           <div><dt>Money added</dt><dd>£3,000.00</dd></div>
           <div><dt>Growth</dt><dd>£2,009.60</dd></div>
         </dl></article>
-      <article class="proj"><h3>8% a year (middle)</h3>
+      <article class="proj"><h3>6% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£43,990.57</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£2,411.38</dd></div>
+        </dl></article>
+      <article class="proj"><h3>7% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£44,392.31</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£2,813.12</dd></div>
+        </dl></article>
+      <article class="proj"><h3>8% a year</h3>
         <dl class="proj-facts">
           <div><dt>Illustrated value</dt><dd>£44,794.00</dd></div>
           <div><dt>Money added</dt><dd>£3,000.00</dd></div>
           <div><dt>Growth</dt><dd>£3,214.81</dd></div>
+        </dl></article>
+      <article class="proj"><h3>9% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£45,195.64</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£3,616.45</dd></div>
+        </dl></article>
+      <article class="proj"><h3>10% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£45,597.24</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£4,018.05</dd></div>
+        </dl></article>
+      <article class="proj"><h3>11% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£45,998.80</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£4,419.61</dd></div>
+        </dl></article>
+      <article class="proj"><h3>12% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£46,400.32</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£4,821.13</dd></div>
+        </dl></article>
+      <article class="proj"><h3>13% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£46,801.79</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£5,222.60</dd></div>
+        </dl></article>
+      <article class="proj"><h3>14% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£47,203.22</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£5,624.03</dd></div>
+        </dl></article>
+      <article class="proj"><h3>15% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£47,604.62</dd></div>
+          <div><dt>Money added</dt><dd>£3,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£6,025.43</dd></div>
         </dl></article>
       <article class="proj"><h3>25.7% a year (past rate)</h3>
         <dl class="proj-facts">
@@ -1035,17 +1117,71 @@
         </dl></article>
       </div>
       <div data-horizon-panel="5">
-      <article class="proj"><h3>5% a year (lower)</h3>
+      <article class="proj"><h3>5% a year</h3>
         <dl class="proj-facts">
           <div><dt>Illustrated value</dt><dd>£66,260.41</dd></div>
           <div><dt>Money added</dt><dd>£15,000.00</dd></div>
           <div><dt>Growth</dt><dd>£12,681.22</dd></div>
         </dl></article>
-      <article class="proj"><h3>8% a year (middle)</h3>
+      <article class="proj"><h3>6% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£69,083.66</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£15,504.47</dd></div>
+        </dl></article>
+      <article class="proj"><h3>7% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£72,008.91</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£18,429.72</dd></div>
+        </dl></article>
+      <article class="proj"><h3>8% a year</h3>
         <dl class="proj-facts">
           <div><dt>Illustrated value</dt><dd>£75,038.98</dd></div>
           <div><dt>Money added</dt><dd>£15,000.00</dd></div>
           <div><dt>Growth</dt><dd>£21,459.79</dd></div>
+        </dl></article>
+      <article class="proj"><h3>9% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£78,176.74</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£24,597.55</dd></div>
+        </dl></article>
+      <article class="proj"><h3>10% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£81,425.11</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£27,845.92</dd></div>
+        </dl></article>
+      <article class="proj"><h3>11% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£84,787.06</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£31,207.87</dd></div>
+        </dl></article>
+      <article class="proj"><h3>12% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£88,265.62</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£34,686.43</dd></div>
+        </dl></article>
+      <article class="proj"><h3>13% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£91,863.87</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£38,284.68</dd></div>
+        </dl></article>
+      <article class="proj"><h3>14% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£95,584.95</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£42,005.76</dd></div>
+        </dl></article>
+      <article class="proj"><h3>15% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£99,432.05</dd></div>
+          <div><dt>Money added</dt><dd>£15,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£45,852.86</dd></div>
         </dl></article>
       <article class="proj"><h3>25.7% a year (past rate)</h3>
         <dl class="proj-facts">
@@ -1055,17 +1191,71 @@
         </dl></article>
       </div>
       <div data-horizon-panel="10" hidden>
-      <article class="proj"><h3>5% a year (lower)</h3>
+      <article class="proj"><h3>5% a year</h3>
         <dl class="proj-facts">
           <div><dt>Illustrated value</dt><dd>£101,589.45</dd></div>
           <div><dt>Money added</dt><dd>£30,000.00</dd></div>
           <div><dt>Growth</dt><dd>£33,010.26</dd></div>
         </dl></article>
-      <article class="proj"><h3>8% a year (middle)</h3>
+      <article class="proj"><h3>6% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£109,905.53</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£41,326.34</dd></div>
+        </dl></article>
+      <article class="proj"><h3>7% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£118,895.83</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£50,316.64</dd></div>
+        </dl></article>
+      <article class="proj"><h3>8% a year</h3>
         <dl class="proj-facts">
           <div><dt>Illustrated value</dt><dd>£128,610.38</dd></div>
           <div><dt>Money added</dt><dd>£30,000.00</dd></div>
           <div><dt>Growth</dt><dd>£60,031.19</dd></div>
+        </dl></article>
+      <article class="proj"><h3>9% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£139,102.48</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£70,523.29</dd></div>
+        </dl></article>
+      <article class="proj"><h3>10% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£150,428.88</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£81,849.69</dd></div>
+        </dl></article>
+      <article class="proj"><h3>11% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£162,650.00</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£94,070.81</dd></div>
+        </dl></article>
+      <article class="proj"><h3>12% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£175,830.08</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£107,250.89</dd></div>
+        </dl></article>
+      <article class="proj"><h3>13% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£190,037.44</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£121,458.25</dd></div>
+        </dl></article>
+      <article class="proj"><h3>14% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£205,344.68</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£136,765.49</dd></div>
+        </dl></article>
+      <article class="proj"><h3>15% a year</h3>
+        <dl class="proj-facts">
+          <div><dt>Illustrated value</dt><dd>£221,828.89</dd></div>
+          <div><dt>Money added</dt><dd>£30,000.00</dd></div>
+          <div><dt>Growth</dt><dd>£153,249.70</dd></div>
         </dl></article>
       <article class="proj"><h3>25.7% a year (past rate)</h3>
         <dl class="proj-facts">
@@ -1075,9 +1265,54 @@
         </dl></article>
       </div>
       </div>
-      <div class="callout">
+      <div class="callout">      <div class="callout">
         <strong>This is only an illustration, not a forecast or advice.</strong>
         Past performance does not guarantee future returns. The 25.7% yearly rate comes from a period when some holdings rose very sharply, and that may not happen again. These figures are not a recommendation to buy, sell, or change anything.
+      </div>
+    </section>
+
+    <section class="panel" id="calculator">
+      <div class="panel-head"><h2>Compound calculator</h2></div>
+      <p>Change the figures below to see an illustrated value. It uses the same method as the table above: a monthly payment is added at the start of each month, then the pot grows over the month.</p>
+      <form id="calc-form" action="javascript:void(0)">
+        <div class="calc-field">
+          <label for="calc-start">Starting amount (£)</label>
+          <input id="calc-start" name="start" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="38579.19">
+        </div>
+        <div class="calc-field">
+          <label for="calc-monthly">Monthly payment (£)</label>
+          <input id="calc-monthly" name="monthly" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="250">
+        </div>
+        <div class="calc-field">
+          <label for="calc-rate">Yearly growth rate (%)</label>
+          <input id="calc-rate" name="rate" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="8">
+        </div>
+        <div class="calc-field">
+          <label for="calc-years">Years</label>
+          <input id="calc-years" name="years" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" value="10">
+        </div>
+      </form>
+      <div class="calc-results" id="calc-results">
+        <div class="metrics">
+          <div class="metric">
+            <div class="l">Illustrated value</div>
+            <div class="n" id="calc-final">£128,610.38</div>
+          </div>
+          <div class="metric">
+            <div class="l">Total paid in</div>
+            <div class="n" id="calc-paid">£68,579.19</div>
+            <div class="d" id="calc-paid-detail">Starting amount plus £30,000.00 added</div>
+          </div>
+          <div class="metric">
+            <div class="l">Growth</div>
+            <div class="n" id="calc-growth">£60,031.19</div>
+          </div>
+        </div>
+      </div>
+      <p class="calc-error" id="calc-error" hidden></p>
+      <div class="callout">
+        <strong>This is only an illustration, not a forecast or advice.</strong>
+        Past performance does not guarantee future returns. These figures are not a recommendation to buy, sell, or change anything.
       </div>
     </section>
 
@@ -1100,119 +1335,13 @@
   </div>
 
   <script>
-  var SITE_VERSION = "2026-11-30-3";
+  var SITE_VERSION = "2026-11-30-4";
   var PAGE_URL = "https://kk544nmsbt-sudo.github.io/stocks-isa/";
-
-  var HOLDINGS = [
-    { name: "Vanguard S&P 500 (VUSA)", value: 18870.68, gain: 4545.21, pct: "+31.7%", share: "49.4%" },
-    { name: "Palantir (PLTR)", value: 6587.08, gain: 4917.48, pct: "+294.5%", share: "17.3%" },
-    { name: "Tesla (TSLA)", value: 3301.15, gain: 1333.53, pct: "+67.8%", share: "8.6%" },
-    { name: "Microsoft (MSFT)", value: 1182.34, gain: 152.91, pct: "+14.9%", share: "3.1%" },
-    { name: "Apple (AAPL)", value: 1062.43, gain: 447.14, pct: "+72.7%", share: "2.8%" },
-    { name: "Coca-Cola (KO)", value: 967.93, gain: 295.98, pct: "+44.0%", share: "2.5%" },
-    { name: "McDonald's (MCD)", value: 902.09, gain: -2.17, pct: "-0.2%", share: "2.4%" },
-    { name: "Meta (META)", value: 886.77, gain: 186.12, pct: "+26.6%", share: "2.3%" },
-    { name: "Alphabet (Google) (GOOGL)", value: 874.98, gain: 345.95, pct: "+65.4%", share: "2.3%" },
-    { name: "JPMorgan (JPM)", value: 872.13, gain: 230.04, pct: "+35.8%", share: "2.3%" },
-    { name: "Amazon (AMZN)", value: 827.13, gain: 227.96, pct: "+38.0%", share: "2.2%" },
-    { name: "Nvidia (NVDA)", value: 673.71, gain: 116.10, pct: "+20.8%", share: "1.8%" },
-    { name: "SpaceX (SPCX)", value: 561.09, gain: -64.27, pct: "-10.3%", share: "1.5%" },
-    { name: "Anthropic (ANT)", value: 493.84, gain: 37.53, pct: "+8.2%", share: "1.3%" },
-    { name: "AMC Entertainment (AMC)", value: 107.46, gain: -45.43, pct: "-29.7%", share: "0.3%" },
-    { name: "Virgin Galactic (SPCE)", value: 8.37, gain: -32.90, pct: "-79.7%", share: "0.02%" }
-  ];
-
-  var MONTHS = [
-    { ym: "2023-02", label: "February 2023", short: "Feb 2023", paidIn: 510, takenOut: 0, dividends: 0, running: 510 },
-    { ym: "2023-03", label: "March 2023", short: "Mar 2023", paidIn: 1050, takenOut: 0, dividends: 0, running: 1560 },
-    { ym: "2023-04", label: "April 2023", short: "Apr 2023", paidIn: 207, takenOut: 0, dividends: 3.54, running: 1767 },
-    { ym: "2023-05", label: "May 2023", short: "May 2023", paidIn: 540, takenOut: 0, dividends: 4.53, running: 2307 },
-    { ym: "2023-06", label: "June 2023", short: "Jun 2023", paidIn: 186, takenOut: 0, dividends: 5.49, running: 2493 },
-    { ym: "2023-07", label: "July 2023", short: "Jul 2023", paidIn: 7161, takenOut: 0, dividends: 0.63, running: 9654 },
-    { ym: "2023-08", label: "August 2023", short: "Aug 2023", paidIn: 48, takenOut: 0, dividends: 0.77, running: 9702 },
-    { ym: "2023-09", label: "September 2023", short: "Sep 2023", paidIn: 766, takenOut: 0, dividends: 9.61, running: 10468 },
-    { ym: "2023-10", label: "October 2023", short: "Oct 2023", paidIn: 320, takenOut: 0, dividends: 1.72, running: 10788 },
-    { ym: "2023-11", label: "November 2023", short: "Nov 2023", paidIn: 305, takenOut: 0, dividends: 0.13, running: 11093 },
-    { ym: "2023-12", label: "December 2023", short: "Dec 2023", paidIn: 320, takenOut: 0, dividends: 12.57, running: 11413 },
-    { ym: "2024-01", label: "January 2024", short: "Jan 2024", paidIn: 930, takenOut: 0, dividends: 1.08, running: 12343 },
-    { ym: "2024-02", label: "February 2024", short: "Feb 2024", paidIn: 145, takenOut: 0, dividends: 0.13, running: 12488 },
-    { ym: "2024-03", label: "March 2024", short: "Mar 2024", paidIn: 1249, takenOut: 0, dividends: 15.94, running: 13737 },
-    { ym: "2024-04", label: "April 2024", short: "Apr 2024", paidIn: 225, takenOut: 0, dividends: 2.29, running: 13962 },
-    { ym: "2024-05", label: "May 2024", short: "May 2024", paidIn: 1085, takenOut: 0, dividends: 0.75, running: 15047 },
-    { ym: "2024-06", label: "June 2024", short: "Jun 2024", paidIn: 937, takenOut: 0, dividends: 18.39, running: 15984 },
-    { ym: "2024-07", label: "July 2024", short: "Jul 2024", paidIn: 325, takenOut: 0, dividends: 2.95, running: 16309 },
-    { ym: "2024-08", label: "August 2024", short: "Aug 2024", paidIn: 505, takenOut: 0, dividends: 0.26, running: 16814 },
-    { ym: "2024-09", label: "September 2024", short: "Sep 2024", paidIn: 435, takenOut: 0, dividends: 21.69, running: 17249 },
-    { ym: "2024-10", label: "October 2024", short: "Oct 2024", paidIn: 410, takenOut: 0, dividends: 3.24, running: 17659 },
-    { ym: "2024-11", label: "November 2024", short: "Nov 2024", paidIn: 100.57, takenOut: 0, dividends: 0.31, running: 17759.57 },
-    { ym: "2024-12", label: "December 2024", short: "Dec 2024", paidIn: 692, takenOut: 287, dividends: 28.84, running: 18164.57 },
-    { ym: "2025-01", label: "January 2025", short: "Jan 2025", paidIn: 320, takenOut: 0, dividends: 1.07, running: 18484.57 },
-    { ym: "2025-02", label: "February 2025", short: "Feb 2025", paidIn: 666, takenOut: 0, dividends: 0.36, running: 19150.57 },
-    { ym: "2025-03", label: "March 2025", short: "Mar 2025", paidIn: 8.5, takenOut: 0, dividends: 2.43, running: 19159.07 },
-    { ym: "2025-04", label: "April 2025", short: "Apr 2025", paidIn: 370, takenOut: 0, dividends: 30.07, running: 19529.07 },
-    { ym: "2025-05", label: "May 2025", short: "May 2025", paidIn: 492.93, takenOut: 0, dividends: 0.39, running: 20022 },
-    { ym: "2025-06", label: "June 2025", short: "Jun 2025", paidIn: 371, takenOut: 0, dividends: 2.69, running: 20393 },
-    { ym: "2025-07", label: "July 2025", short: "Jul 2025", paidIn: 780, takenOut: 7850, dividends: 38.24, running: 13323 },
-    { ym: "2025-08", label: "August 2025", short: "Aug 2025", paidIn: 507, takenOut: 0, dividends: 0.55, running: 13830 },
-    { ym: "2025-09", label: "September 2025", short: "Sep 2025", paidIn: 330, takenOut: 0, dividends: 4.15, running: 14160 },
-    { ym: "2025-10", label: "October 2025", short: "Oct 2025", paidIn: 0, takenOut: 0, dividends: 40.77, running: 14160 },
-    { ym: "2025-11", label: "November 2025", short: "Nov 2025", paidIn: 947, takenOut: 20, dividends: 0.63, running: 15087 },
-    { ym: "2025-12", label: "December 2025", short: "Dec 2025", paidIn: 805, takenOut: 0, dividends: 44.66, running: 15892 },
-    { ym: "2026-01", label: "January 2026", short: "Jan 2026", paidIn: 17, takenOut: 0, dividends: 0, running: 15909 },
-    { ym: "2026-02", label: "February 2026", short: "Feb 2026", paidIn: 655, takenOut: 0, dividends: 3.28, running: 16564 },
-    { ym: "2026-03", label: "March 2026", short: "Mar 2026", paidIn: 350, takenOut: 0, dividends: 6.27, running: 16914 },
-    { ym: "2026-04", label: "April 2026", short: "Apr 2026", paidIn: 420, takenOut: 0, dividends: 48.65, running: 17334 },
-    { ym: "2026-05", label: "May 2026", short: "May 2026", paidIn: 410, takenOut: 0, dividends: 0.71, running: 17744 },
-    { ym: "2026-06", label: "June 2026", short: "Jun 2026", paidIn: 661, takenOut: 0, dividends: 8.19, running: 18405 },
-    { ym: "2026-07", label: "July 2026", short: "Jul 2026", paidIn: 418, takenOut: 0, dividends: 49.59, running: 18823 },
-    { ym: "2026-08", label: "August 2026", short: "Aug 2026", paidIn: 490, takenOut: 0, dividends: 0.71, running: 19313 },
-    { ym: "2026-09", label: "September 2026", short: "Sep 2026", paidIn: 25, takenOut: 0, dividends: 49.06, running: 19338 },
-    { ym: "2026-10", label: "October 2026", short: "Oct 2026", paidIn: 515, takenOut: 0, dividends: 5.68, running: 19853 },
-    { ym: "2026-11", label: "November 2026", short: "Nov 2026", paidIn: 405, takenOut: 0, dividends: 4.34, running: 20258 }
-  ];
-
-  var TAX_YEARS = [
-    { label: "2022/23", value: 1561 },
-    { label: "2023/24", value: 12176 },
-    { label: "2024/25", value: 6074.07 },
-    { label: "2025/26", value: 5259.93 },
-    { label: "2026/27", value: 3344 }
-  ];
-
-  var DIV_YEARS = [
-    { label: "2023", value: 38.99 },
-    { label: "2024", value: 95.87 },
-    { label: "2025", value: 166.01 },
-    { label: "2026", value: 176.48 }
-  ];
-
-  var PROJECTIONS = {
-    "1": [
-      { rate: "5% a year (lower)", value: "£43,588.79", added: "£3,000.00", growth: "£2,009.60" },
-      { rate: "8% a year (middle)", value: "£44,794.00", added: "£3,000.00", growth: "£3,214.81" },
-      { rate: "25.7% a year (past rate)", value: "£51,897.09", added: "£3,000.00", growth: "£10,317.90" }
-    ],
-    "5": [
-      { rate: "5% a year (lower)", value: "£66,260.41", added: "£15,000.00", growth: "£12,681.22" },
-      { rate: "8% a year (middle)", value: "£75,038.98", added: "£15,000.00", growth: "£21,459.79" },
-      { rate: "25.7% a year (past rate)", value: "£149,380.43", added: "£15,000.00", growth: "£95,801.24" }
-    ],
-    "10": [
-      { rate: "5% a year (lower)", value: "£101,589.45", added: "£30,000.00", growth: "£33,010.26" },
-      { rate: "8% a year (middle)", value: "£128,610.38", added: "£30,000.00", growth: "£60,031.19" },
-      { rate: "25.7% a year (past rate)", value: "£497,093.48", added: "£30,000.00", growth: "£428,514.29" }
-    ]
-  };
 
   function gbp(n) {
     var formatted = Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return (n < 0 ? "-" : "") + "£" + formatted;
   }
-  function moneyOrDash(n) { return n === 0 ? "—" : gbp(n); }
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-  }
-
   function showYear(year) {
     document.querySelectorAll("#year-tabs button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-year") === year ? "true" : "false");
@@ -1238,6 +1367,76 @@
   document.getElementById("horizon-tabs").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-h]");
     if (btn) showHorizon(btn.getAttribute("data-h"));
+  });
+
+
+  function parseMoney(s) {
+    if (s == null) return NaN;
+    var t = String(s).replace(/£/g, "").replace(/,/g, "").replace(/\s/g, "").trim();
+    if (!t) return NaN;
+    var n = Number(t);
+    return isFinite(n) ? n : NaN;
+  }
+  function illustratedValue(start, monthly, yearlyRatePct, years) {
+    var months = Math.round(years * 12);
+    if (months === 0) return start;
+    var r = yearlyRatePct / 100;
+    if (r === 0) return start + monthly * months;
+    var g = Math.pow(1 + r, 1 / 12);
+    return start * Math.pow(g, months) + monthly * (Math.pow(g, months) - 1) * g / (g - 1);
+  }
+  function updateCalculator() {
+    var start = parseMoney(document.getElementById("calc-start").value);
+    var monthly = parseMoney(document.getElementById("calc-monthly").value);
+    var rate = parseMoney(document.getElementById("calc-rate").value);
+    var years = parseMoney(document.getElementById("calc-years").value);
+    var err = document.getElementById("calc-error");
+    var results = document.getElementById("calc-results");
+    function showError(msg) {
+      err.textContent = msg;
+      err.hidden = false;
+      results.hidden = true;
+    }
+    if (![start, monthly, rate, years].every(function (n) { return isFinite(n); })) {
+      showError("Please enter a starting amount, monthly payment, yearly rate and number of years.");
+      return;
+    }
+    if (start < 0 || monthly < 0) {
+      showError("Please enter amounts that are zero or more.");
+      return;
+    }
+    if (rate <= -100) {
+      showError("Please enter a yearly rate above -100%.");
+      return;
+    }
+    if (years < 0 || years > 80) {
+      showError("Please enter a number of years between 0 and 80.");
+      return;
+    }
+    var months = Math.round(years * 12);
+    var finalVal = illustratedValue(start, monthly, rate, years);
+    var added = monthly * months;
+    var paid = start + added;
+    var growth = finalVal - paid;
+    if (![finalVal, paid, growth].every(function (n) { return isFinite(n); })) {
+      showError("Those figures are too large to show. Try a shorter time or a lower rate.");
+      return;
+    }
+    err.hidden = true;
+    results.hidden = false;
+    document.getElementById("calc-final").textContent = gbp(finalVal);
+    document.getElementById("calc-paid").textContent = gbp(paid);
+    document.getElementById("calc-paid-detail").textContent = "Starting amount plus " + gbp(added) + " added";
+    document.getElementById("calc-growth").textContent = gbp(growth);
+  }
+  ["calc-start", "calc-monthly", "calc-rate", "calc-years"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", updateCalculator);
+    el.addEventListener("change", updateCalculator);
+  });
+  document.getElementById("calc-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    updateCalculator();
   });
 
   (function () {
