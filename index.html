@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Stocks ISA figures: what the account is worth, what is in it, money paid in each month, and an illustration of future value. Figures as at 29 November 2026.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Stocks ISA">
+  <meta name="theme-color" content="#143528">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <title>Stocks ISA</title>
+  <style>
+    :root {
+      --ink: #1a241c;
+      --muted: #5c665e;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --line: #e4d6c3;
+      --green: #143528;
+      --green-mid: #1f4d38;
+      --green-deep: #0c2419;
+      --red: #9b1d1d;
+      --red-soft: #f6e4e0;
+      --gold: #c9a227;
+      --gold-soft: #f6e7b8;
+      --cream: #fff6d8;
+      --up: #0f6b57;
+      --up-bg: #e5f4ef;
+      --shadow: 0 1px 3px rgba(20, 53, 40, 0.08);
+      --radius: 16px;
+      --serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .page {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.15rem 0.95rem 2.4rem;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
+    p, li, dd, dt, td, th { overflow-wrap: break-word; }
+    p { margin: 0 0 0.7rem; }
+    p:last-child { margin-bottom: 0; }
+
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fffaf3;
+      padding: 1.4rem 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      border-bottom: 6px solid var(--gold);
+    }
+    header.hero h1 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 0.45rem;
+    }
+    header.hero .lede {
+      margin: 0;
+      color: #f6e7b8;
+      font-size: 1.02rem;
+      max-width: 34rem;
+    }
+    nav.jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.9rem 0 0;
+    }
+    nav.jump a {
+      background: rgba(255, 250, 243, 0.14);
+      border: 1px solid rgba(255, 250, 243, 0.28);
+      border-radius: 999px;
+      padding: 0.18rem 0.75rem;
+      color: #fffaf3;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    nav.jump a:hover, nav.jump a:focus-visible { text-decoration: underline; }
+
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    section.panel[id] { scroll-margin-top: 0.8rem; }
+    .panel-head { margin: 0 0 0.85rem; }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--green-deep);
+    }
+    h3.sub {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      margin: 1.15rem 0 0.55rem;
+      color: var(--green-deep);
+    }
+    h3.sub:first-of-type { margin-top: 0.2rem; }
+    .caption, .note {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 0.8rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin: 0.85rem 0 0.7rem;
+    }
+    @media (min-width: 520px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+    }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.8rem;
+      min-width: 0;
+    }
+    .metric .n {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 5.5vw, 1.7rem);
+      font-weight: 700;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric .n.up { color: var(--up); }
+    .metric .l { color: var(--muted); font-size: 0.88rem; margin-top: 0.08rem; }
+    .metric .d { color: var(--muted); font-size: 0.92rem; margin-top: 0.28rem; }
+
+    .callout {
+      background: #f4f7f5;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--green-mid);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+      margin: 0.9rem 0 0;
+    }
+    .callout strong { display: block; margin-bottom: 0.25rem; color: var(--green-deep); }
+
+    .segments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0 0 0.85rem;
+    }
+    .segments button {
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      border: 2px solid var(--green);
+      background: #fff;
+      color: var(--green-deep);
+      cursor: pointer;
+    }
+    .segments button[aria-pressed="true"] {
+      background: var(--green);
+      color: #fffaf3;
+    }
+
+    .chart-wrap { margin: 0 0 0.85rem; min-width: 0; }
+    .chart-wrap svg { display: block; width: 100%; height: auto; }
+    .chart-caption { color: var(--muted); font-size: 0.9rem; margin: 0.35rem 0 0; }
+
+    .holding {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+      min-width: 0;
+    }
+    .holding:first-of-type { border-top: 0; padding-top: 0.1rem; }
+    .holding-name { font-weight: 700; margin: 0 0 0.4rem; }
+    .bar {
+      height: 0.7rem;
+      background: #f3eee6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 0 0.45rem;
+    }
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-mid), var(--gold));
+      max-width: 100%;
+    }
+    .holding-facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.15rem 0.75rem;
+      margin: 0;
+    }
+    @media (min-width: 520px) {
+      .holding-facts { grid-template-columns: 1fr 1fr; }
+    }
+    .holding-facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      min-width: 0;
+    }
+    .holding-facts dt { color: var(--muted); margin: 0; }
+    .holding-facts dd {
+      margin: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .up { color: var(--up); }
+    .down { color: var(--red); }
+
+    .month {
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .month:first-child { border-top: 0; padding-top: 0.1rem; }
+    .month h3 {
+      font-size: 1.05rem;
+      margin: 0 0 0.35rem;
+    }
+    .month-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.2rem 0.75rem;
+      margin: 0;
+    }
+    .month-facts div { display: flex; justify-content: space-between; gap: 0.4rem; min-width: 0; font-size: 0.95rem; }
+    .month-facts dt { color: var(--muted); margin: 0; }
+    .month-facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+
+    .year-row, .tax-row {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+      gap: 0.45rem 0.7rem;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .year-row:first-child, .tax-row:first-child { border-top: 0; padding-top: 0.1rem; }
+    .year-row .lbl, .tax-row .lbl { font-weight: 700; }
+    .year-row .amt, .tax-row .amt {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--green-deep);
+    }
+    .mini-bar {
+      height: 0.65rem;
+      background: #f3eee6;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green-mid), var(--gold));
+    }
+
+    .proj {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .proj:first-of-type { border-top: 0; padding-top: 0.15rem; }
+    .proj h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+    .proj-facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+      margin: 0;
+    }
+    @media (min-width: 520px) {
+      .proj-facts { grid-template-columns: 1fr 1fr; }
+    }
+    .proj-facts div { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.95rem; }
+    .proj-facts dt { color: var(--muted); margin: 0; }
+    .proj-facts dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.95rem; padding: 0.5rem 0.5rem 0; }
+    footer p { margin: 0.35rem 0; }
+    .share-bar { margin: 0.8rem auto 0; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.6rem; }
+    .share-btn, .open-browser {
+      font: inherit; font-weight: 700; font-size: 0.95rem;
+      border-radius: 999px; padding: 0.5rem 1.1rem;
+      border: 2px solid var(--green); text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      max-width: 100%;
+    }
+    .share-btn { background: var(--green); color: #fffaf3; }
+    .open-browser { background: #fff; color: var(--green-deep); }
+    .share-btn:hover, .open-browser:hover { filter: brightness(1.05); }
+    .share-url { margin: 0.5rem 0 0; font-size: 0.78rem; word-break: break-all; }
+    .share-status { min-height: 1.2em; margin: 0.2rem 0 0; font-weight: 700; color: var(--up); }
+    .small-print { font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Stocks ISA</h1>
+      <p class="lede">A clearer view of what the account is worth, what is in it, how money has gone in each month, and an illustration of what it could look like with £400 a month.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#picture-now">The picture now</a>
+        <a href="#holdings">What is in it</a>
+        <a href="#each-month">Each month</a>
+        <a href="#year-by-year">Year by year</a>
+        <a href="#projection">What it could look like</a>
+      </nav>
+    </header>
+
+    <section class="panel" id="picture-now">
+      <div class="panel-head"><h2>The picture now</h2></div>
+      <p>The account was worth £38,579.19 on 29 November 2026, which is £18,321.19 more than the £20,258.00 paid in, after money taken out.</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="l">Worth now</div>
+          <div class="n">£38,579.19</div>
+          <div class="d">£38,179.18 in shares and £400.01 cash</div>
+        </div>
+        <div class="metric">
+          <div class="l">Net paid in</div>
+          <div class="n">£20,258.00</div>
+          <div class="d">£28,415.00 in, £8,157.00 taken out</div>
+        </div>
+        <div class="metric">
+          <div class="l">Overall profit</div>
+          <div class="n up">£18,321.19</div>
+          <div class="d">90.4% of net money paid in</div>
+        </div>
+        <div class="metric">
+          <div class="l">Dividends received</div>
+          <div class="n">£477.35</div>
+          <div class="d">After tax, from 2023 to 29 November 2026</div>
+        </div>
+      </div>
+      <p>That overall profit includes £12,691.18 on shares still held (sometimes called unrealised profit), £5,143.11 on shares already sold, £477.35 in dividends after tax, £2.81 interest and £35.85 in free shares, less £29.11 in fees.</p>
+    </section>
+
+    <section class="panel" id="holdings">
+      <div class="panel-head"><h2>What is in it</h2></div>
+      <p class="caption">Values as at 29 November 2026. Share is of the £38,179.18 in shares, not including the £400.01 cash. Holdings are listed biggest first.</p>
+      <div class="chart-wrap" aria-hidden="true">
+        <svg viewBox="0 0 320 36" role="img">
+          <title>Share of holdings</title>
+          <rect x="0" y="8" width="320" height="20" rx="10" fill="#f3eee6"></rect>
+          <rect x="0" y="8" width="158.16" height="20" rx="0" fill="#143528"></rect>
+          <rect x="158.16" y="8" width="55.21" height="20" fill="#1f4d38"></rect>
+          <rect x="213.37" y="8" width="27.67" height="20" fill="#c9a227"></rect>
+          <rect x="241.04" y="8" width="78.96" height="20" rx="0" fill="#8a9a8c"></rect>
+        </svg>
+        <p class="chart-caption">Vanguard S&amp;P 500 49.4% · Palantir 17.3% · Tesla 8.6% · Other holdings 24.7%</p>
+      </div>
+      <div id="holdings-list"></div>
+      <p>Vanguard S&amp;P 500 is about half of the holdings, by value. Palantir has the largest profit, both in pounds and as a percentage of what was paid for it. Cash of £400.01 sits alongside these shares, taking the account to £38,579.19.</p>
+    </section>
+
+    <section class="panel" id="each-month">
+      <div class="panel-head"><h2>How each month has gone</h2></div>
+      <div class="chart-wrap" id="running-chart"></div>
+      <p>The records do not include what the account was worth at the end of each past month, so this chart does not invent those values. It shows the running total of money paid in, less money taken out. On 29 November 2026 that running total was £20,258.00, and the account was worth £38,579.19.</p>
+      <div class="segments" id="year-tabs" role="group" aria-label="Choose a year"></div>
+      <div id="month-list"></div>
+      <p class="note">In December 2024, £287 was paid in and taken out again two minutes later, so it cancels out. In July 2025, £7,850 was taken out and later used in a separate household Stocks ISA, which is why the running total drops that month. That other account is not included in the figures on this page. The 2026 figures run to 29 November.</p>
+    </section>
+
+    <section class="panel" id="year-by-year">
+      <div class="panel-head"><h2>Year by year</h2></div>
+      <h3 class="sub">Paid in by UK tax year</h3>
+      <div id="tax-years"></div>
+      <h3 class="sub">Dividends by calendar year</h3>
+      <div id="div-years"></div>
+      <p class="note">Tax-year totals are the money paid in, before anything was taken out. A UK tax year runs from 6 April to 5 April. The 2026/27 paid-in figure, and the 2026 dividend figure, only go up to 29 November 2026. Dividends across all four years add up to £477.35 after tax.</p>
+    </section>
+
+    <section class="panel" id="projection">
+      <div class="panel-head"><h2>What it could look like</h2></div>
+      <p>This starts from the 29 November 2026 value of £38,579.19 and adds a planned £400 at the start of each month from December 2026, with the pot then growing over the month. The 25.7% figure is the past yearly rate on this account: it is the rate that, given the dates money went in and came out since 28 February 2023, grows those amounts to today’s value. The 5% and 8% figures are plain comparison rates, not rates taken from the account. Choose a time period below.</p>
+      <div class="segments" id="horizon-tabs" role="group" aria-label="Choose a time period"></div>
+      <div id="proj-list"></div>
+      <div class="callout">
+        <strong>This is only an illustration, not a forecast or advice.</strong>
+        Past performance does not guarantee future returns. The 25.7% yearly rate comes from a period when some holdings rose very sharply, and that may not happen again. These figures are not a recommendation to buy, sell, or change anything.
+      </div>
+    </section>
+
+    <section class="panel" id="about">
+      <div class="panel-head"><h2>About these figures</h2></div>
+      <p>Figures as at 29 Nov 2026, from Trading 212 statements. A separate household Stocks ISA, invested in Vanguard S&amp;P 500 Acc, was worth £12,635.59 on 31 October 2026. It is not included in the figures on this page.</p>
+    </section>
+
+    <footer>
+      <p>Figures as at 29 November 2026, from Trading 212 statements.</p>
+      <div class="share-bar">
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-share>Share this page</button>
+          <a class="open-browser" href="https://kk544nmsbt-sudo.github.io/stocks-isa/" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+        <p class="share-url">https://kk544nmsbt-sudo.github.io/stocks-isa/</p>
+        <p class="share-status" data-share-status aria-live="polite"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  var SITE_VERSION = "2026-11-30-1";
+  var PAGE_URL = "https://kk544nmsbt-sudo.github.io/stocks-isa/";
+
+  var HOLDINGS = [
+    { name: "Vanguard S&P 500 (VUSA)", value: 18870.68, gain: 4545.21, pct: "+31.7%", share: "49.4%" },
+    { name: "Palantir (PLTR)", value: 6587.08, gain: 4917.48, pct: "+294.5%", share: "17.3%" },
+    { name: "Tesla (TSLA)", value: 3301.15, gain: 1333.53, pct: "+67.8%", share: "8.6%" },
+    { name: "Microsoft (MSFT)", value: 1182.34, gain: 152.91, pct: "+14.9%", share: "3.1%" },
+    { name: "Apple (AAPL)", value: 1062.43, gain: 447.14, pct: "+72.7%", share: "2.8%" },
+    { name: "Coca-Cola (KO)", value: 967.93, gain: 295.98, pct: "+44.0%", share: "2.5%" },
+    { name: "McDonald's (MCD)", value: 902.09, gain: -2.17, pct: "-0.2%", share: "2.4%" },
+    { name: "Meta (META)", value: 886.77, gain: 186.12, pct: "+26.6%", share: "2.3%" },
+    { name: "Alphabet (Google) (GOOGL)", value: 874.98, gain: 345.95, pct: "+65.4%", share: "2.3%" },
+    { name: "JPMorgan (JPM)", value: 872.13, gain: 230.04, pct: "+35.8%", share: "2.3%" },
+    { name: "Amazon (AMZN)", value: 827.13, gain: 227.96, pct: "+38.0%", share: "2.2%" },
+    { name: "Nvidia (NVDA)", value: 673.71, gain: 116.10, pct: "+20.8%", share: "1.8%" },
+    { name: "SpaceX (SPCX)", value: 561.09, gain: -64.27, pct: "-10.3%", share: "1.5%" },
+    { name: "Anthropic (ANT)", value: 493.84, gain: 37.53, pct: "+8.2%", share: "1.3%" },
+    { name: "AMC Entertainment (AMC)", value: 107.46, gain: -45.43, pct: "-29.7%", share: "0.3%" },
+    { name: "Virgin Galactic (SPCE)", value: 8.37, gain: -32.90, pct: "-79.7%", share: "0.02%" }
+  ];
+
+  var MONTHS = [
+    { ym: "2023-02", label: "February 2023", short: "Feb 2023", paidIn: 510, takenOut: 0, dividends: 0, running: 510 },
+    { ym: "2023-03", label: "March 2023", short: "Mar 2023", paidIn: 1050, takenOut: 0, dividends: 0, running: 1560 },
+    { ym: "2023-04", label: "April 2023", short: "Apr 2023", paidIn: 207, takenOut: 0, dividends: 3.54, running: 1767 },
+    { ym: "2023-05", label: "May 2023", short: "May 2023", paidIn: 540, takenOut: 0, dividends: 4.53, running: 2307 },
+    { ym: "2023-06", label: "June 2023", short: "Jun 2023", paidIn: 186, takenOut: 0, dividends: 5.49, running: 2493 },
+    { ym: "2023-07", label: "July 2023", short: "Jul 2023", paidIn: 7161, takenOut: 0, dividends: 0.63, running: 9654 },
+    { ym: "2023-08", label: "August 2023", short: "Aug 2023", paidIn: 48, takenOut: 0, dividends: 0.77, running: 9702 },
+    { ym: "2023-09", label: "September 2023", short: "Sep 2023", paidIn: 766, takenOut: 0, dividends: 9.61, running: 10468 },
+    { ym: "2023-10", label: "October 2023", short: "Oct 2023", paidIn: 320, takenOut: 0, dividends: 1.72, running: 10788 },
+    { ym: "2023-11", label: "November 2023", short: "Nov 2023", paidIn: 305, takenOut: 0, dividends: 0.13, running: 11093 },
+    { ym: "2023-12", label: "December 2023", short: "Dec 2023", paidIn: 320, takenOut: 0, dividends: 12.57, running: 11413 },
+    { ym: "2024-01", label: "January 2024", short: "Jan 2024", paidIn: 930, takenOut: 0, dividends: 1.08, running: 12343 },
+    { ym: "2024-02", label: "February 2024", short: "Feb 2024", paidIn: 145, takenOut: 0, dividends: 0.13, running: 12488 },
+    { ym: "2024-03", label: "March 2024", short: "Mar 2024", paidIn: 1249, takenOut: 0, dividends: 15.94, running: 13737 },
+    { ym: "2024-04", label: "April 2024", short: "Apr 2024", paidIn: 225, takenOut: 0, dividends: 2.29, running: 13962 },
+    { ym: "2024-05", label: "May 2024", short: "May 2024", paidIn: 1085, takenOut: 0, dividends: 0.75, running: 15047 },
+    { ym: "2024-06", label: "June 2024", short: "Jun 2024", paidIn: 937, takenOut: 0, dividends: 18.39, running: 15984 },
+    { ym: "2024-07", label: "July 2024", short: "Jul 2024", paidIn: 325, takenOut: 0, dividends: 2.95, running: 16309 },
+    { ym: "2024-08", label: "August 2024", short: "Aug 2024", paidIn: 505, takenOut: 0, dividends: 0.26, running: 16814 },
+    { ym: "2024-09", label: "September 2024", short: "Sep 2024", paidIn: 435, takenOut: 0, dividends: 21.69, running: 17249 },
+    { ym: "2024-10", label: "October 2024", short: "Oct 2024", paidIn: 410, takenOut: 0, dividends: 3.24, running: 17659 },
+    { ym: "2024-11", label: "November 2024", short: "Nov 2024", paidIn: 100.57, takenOut: 0, dividends: 0.31, running: 17759.57 },
+    { ym: "2024-12", label: "December 2024", short: "Dec 2024", paidIn: 692, takenOut: 287, dividends: 28.84, running: 18164.57 },
+    { ym: "2025-01", label: "January 2025", short: "Jan 2025", paidIn: 320, takenOut: 0, dividends: 1.07, running: 18484.57 },
+    { ym: "2025-02", label: "February 2025", short: "Feb 2025", paidIn: 666, takenOut: 0, dividends: 0.36, running: 19150.57 },
+    { ym: "2025-03", label: "March 2025", short: "Mar 2025", paidIn: 8.5, takenOut: 0, dividends: 2.43, running: 19159.07 },
+    { ym: "2025-04", label: "April 2025", short: "Apr 2025", paidIn: 370, takenOut: 0, dividends: 30.07, running: 19529.07 },
+    { ym: "2025-05", label: "May 2025", short: "May 2025", paidIn: 492.93, takenOut: 0, dividends: 0.39, running: 20022 },
+    { ym: "2025-06", label: "June 2025", short: "Jun 2025", paidIn: 371, takenOut: 0, dividends: 2.69, running: 20393 },
+    { ym: "2025-07", label: "July 2025", short: "Jul 2025", paidIn: 780, takenOut: 7850, dividends: 38.24, running: 13323 },
+    { ym: "2025-08", label: "August 2025", short: "Aug 2025", paidIn: 507, takenOut: 0, dividends: 0.55, running: 13830 },
+    { ym: "2025-09", label: "September 2025", short: "Sep 2025", paidIn: 330, takenOut: 0, dividends: 4.15, running: 14160 },
+    { ym: "2025-10", label: "October 2025", short: "Oct 2025", paidIn: 0, takenOut: 0, dividends: 40.77, running: 14160 },
+    { ym: "2025-11", label: "November 2025", short: "Nov 2025", paidIn: 947, takenOut: 20, dividends: 0.63, running: 15087 },
+    { ym: "2025-12", label: "December 2025", short: "Dec 2025", paidIn: 805, takenOut: 0, dividends: 44.66, running: 15892 },
+    { ym: "2026-01", label: "January 2026", short: "Jan 2026", paidIn: 17, takenOut: 0, dividends: 0, running: 15909 },
+    { ym: "2026-02", label: "February 2026", short: "Feb 2026", paidIn: 655, takenOut: 0, dividends: 3.28, running: 16564 },
+    { ym: "2026-03", label: "March 2026", short: "Mar 2026", paidIn: 350, takenOut: 0, dividends: 6.27, running: 16914 },
+    { ym: "2026-04", label: "April 2026", short: "Apr 2026", paidIn: 420, takenOut: 0, dividends: 48.65, running: 17334 },
+    { ym: "2026-05", label: "May 2026", short: "May 2026", paidIn: 410, takenOut: 0, dividends: 0.71, running: 17744 },
+    { ym: "2026-06", label: "June 2026", short: "Jun 2026", paidIn: 661, takenOut: 0, dividends: 8.19, running: 18405 },
+    { ym: "2026-07", label: "July 2026", short: "Jul 2026", paidIn: 418, takenOut: 0, dividends: 49.59, running: 18823 },
+    { ym: "2026-08", label: "August 2026", short: "Aug 2026", paidIn: 490, takenOut: 0, dividends: 0.71, running: 19313 },
+    { ym: "2026-09", label: "September 2026", short: "Sep 2026", paidIn: 25, takenOut: 0, dividends: 49.06, running: 19338 },
+    { ym: "2026-10", label: "October 2026", short: "Oct 2026", paidIn: 515, takenOut: 0, dividends: 5.68, running: 19853 },
+    { ym: "2026-11", label: "November 2026", short: "Nov 2026", paidIn: 405, takenOut: 0, dividends: 4.34, running: 20258 }
+  ];
+
+  var TAX_YEARS = [
+    { label: "2022/23", value: 1561 },
+    { label: "2023/24", value: 12176 },
+    { label: "2024/25", value: 6074.07 },
+    { label: "2025/26", value: 5259.93 },
+    { label: "2026/27", value: 3344 }
+  ];
+
+  var DIV_YEARS = [
+    { label: "2023", value: 38.99 },
+    { label: "2024", value: 95.87 },
+    { label: "2025", value: 166.01 },
+    { label: "2026", value: 176.48 }
+  ];
+
+  var PROJECTIONS = {
+    "1": [
+      { rate: "5% a year (lower)", value: "£45,437.18", added: "£4,800.00", growth: "£2,057.99" },
+      { rate: "8% a year (middle)", value: "£46,671.08", added: "£4,800.00", growth: "£3,291.89" },
+      { rate: "25.7% a year (past rate)", value: "£53,938.91", added: "£4,800.00", growth: "£10,559.72" }
+    ],
+    "5": [
+      { rate: "5% a year (lower)", value: "£76,473.92", added: "£24,000.00", growth: "£13,894.73" },
+      { rate: "8% a year (middle)", value: "£86,051.08", added: "£24,000.00", growth: "£23,471.89" },
+      { rate: "25.7% a year (past rate)", value: "£166,367.86", added: "£24,000.00", growth: "£103,788.67" }
+    ],
+    "10": [
+      { rate: "5% a year (lower)", value: "£124,838.26", added: "£48,000.00", growth: "£38,259.07" },
+      { rate: "8% a year (middle)", value: "£155,802.86", added: "£48,000.00", growth: "£69,223.67" },
+      { rate: "25.7% a year (past rate)", value: "£567,390.37", added: "£48,000.00", growth: "£480,811.18" }
+    ]
+  };
+
+  function gbp(n) {
+    var formatted = Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (n < 0 ? "-" : "") + "£" + formatted;
+  }
+  function moneyOrDash(n) { return n === 0 ? "—" : gbp(n); }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  }
+
+  function renderHoldings() {
+    var max = HOLDINGS[0].value;
+    var html = HOLDINGS.map(function (h) {
+      var w = (h.value / max) * 100;
+      var cls = h.gain >= 0 ? "up" : "down";
+      var gain = (h.gain >= 0 ? "" : "-") + gbp(Math.abs(h.gain)) + " · " + h.pct;
+      return '<article class="holding">' +
+        '<div class="holding-name">' + esc(h.name) + '</div>' +
+        '<div class="bar" aria-hidden="true"><span style="width:' + w.toFixed(2) + '%"></span></div>' +
+        '<dl class="holding-facts">' +
+          '<div><dt>Value</dt><dd>' + gbp(h.value) + '</dd></div>' +
+          '<div><dt>Profit / loss</dt><dd class="' + cls + '">' + gain + '</dd></div>' +
+          '<div><dt>Share of holdings</dt><dd>' + h.share + '</dd></div>' +
+        '</dl></article>';
+    }).join("");
+    document.getElementById("holdings-list").innerHTML = html;
+  }
+
+  function renderRunningChart() {
+    var w = 320, h = 170;
+    var padL = 42, padR = 8, padT = 10, padB = 28;
+    var floor = 0, ceil = 22000;
+    var n = MONTHS.length;
+    function x(i) { return padL + (i / (n - 1)) * (w - padL - padR); }
+    function y(v) { return padT + (1 - (v - floor) / (ceil - floor)) * (h - padT - padB); }
+    var pts = MONTHS.map(function (m, i) { return x(i).toFixed(1) + "," + y(m.running).toFixed(1); }).join(" ");
+    var ticks = [0, 5000, 10000, 15000, 20000];
+    var grid = ticks.map(function (t) {
+      var yy = y(t);
+      var label = t === 0 ? "£0" : "£" + (t / 1000) + "k";
+      return '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#e4d6c3" stroke-width="1"/>' +
+        '<text x="' + (padL - 4) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end" font-size="8" fill="#5c665e">' + label + '</text>';
+    }).join("");
+    var labels = [
+      { i: 0, t: "Feb 23" },
+      { i: 9, t: "Nov 23" },
+      { i: 18, t: "Aug 24" },
+      { i: 27, t: "May 25" },
+      { i: 36, t: "Feb 26" },
+      { i: 45, t: "Nov 26" }
+    ];
+    var xlab = labels.map(function (l) {
+      return '<text x="' + x(l.i).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="8" fill="#5c665e">' + l.t + '</text>';
+    }).join("");
+    var svg = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Running total of money paid in, less money taken out, from February 2023 to November 2026.">' +
+      grid +
+      '<polyline fill="none" stroke="#143528" stroke-width="2" points="' + pts + '"/>' +
+      xlab +
+      '</svg>' +
+      '<p class="chart-caption">Running total of money paid in, less money taken out — not the account’s month-end value.</p>';
+    document.getElementById("running-chart").innerHTML = svg;
+  }
+
+  function renderMonths(year) {
+    var rows = MONTHS.filter(function (m) { return m.ym.indexOf(year) === 0; });
+    document.getElementById("month-list").innerHTML = rows.map(function (m) {
+      return '<article class="month">' +
+        '<h3>' + esc(m.label) + '</h3>' +
+        '<dl class="month-facts">' +
+          '<div><dt>Paid in</dt><dd>' + moneyOrDash(m.paidIn) + '</dd></div>' +
+          '<div><dt>Taken out</dt><dd>' + moneyOrDash(m.takenOut) + '</dd></div>' +
+          '<div><dt>Dividends</dt><dd>' + moneyOrDash(m.dividends) + '</dd></div>' +
+          '<div><dt>Net so far</dt><dd>' + gbp(m.running) + '</dd></div>' +
+        '</dl></article>';
+    }).join("");
+  }
+
+  function renderYearTabs(active) {
+    var years = ["2023", "2024", "2025", "2026"];
+    document.getElementById("year-tabs").innerHTML = years.map(function (y) {
+      return '<button type="button" data-year="' + y + '" aria-pressed="' + (y === active ? "true" : "false") + '">' + y + '</button>';
+    }).join("");
+    document.getElementById("year-tabs").onclick = function (e) {
+      var btn = e.target.closest("button[data-year]");
+      if (!btn) return;
+      renderYearTabs(btn.getAttribute("data-year"));
+      renderMonths(btn.getAttribute("data-year"));
+    };
+  }
+
+  function renderBars(id, rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    document.getElementById(id).innerHTML = rows.map(function (r) {
+      var w = (r.value / max) * 100;
+      return '<div class="tax-row"><span class="lbl">' + esc(r.label) + '</span>' +
+        '<div class="mini-bar" aria-hidden="true"><span style="width:' + w.toFixed(2) + '%"></span></div>' +
+        '<span class="amt">' + gbp(r.value) + '</span></div>';
+    }).join("");
+  }
+
+  function renderProj(horizon) {
+    document.getElementById("proj-list").innerHTML = PROJECTIONS[horizon].map(function (row) {
+      return '<article class="proj"><h3>' + esc(row.rate) + '</h3>' +
+        '<dl class="proj-facts">' +
+          '<div><dt>Illustrated value</dt><dd>' + row.value + '</dd></div>' +
+          '<div><dt>Money added</dt><dd>' + row.added + '</dd></div>' +
+          '<div><dt>Growth</dt><dd>' + row.growth + '</dd></div>' +
+        '</dl></article>';
+    }).join("");
+  }
+
+  function renderHorizonTabs(active) {
+    var opts = [{ v: "1", l: "1 year" }, { v: "5", l: "5 years" }, { v: "10", l: "10 years" }];
+    document.getElementById("horizon-tabs").innerHTML = opts.map(function (o) {
+      return '<button type="button" data-h="' + o.v + '" aria-pressed="' + (o.v === active ? "true" : "false") + '">' + o.l + '</button>';
+    }).join("");
+    document.getElementById("horizon-tabs").onclick = function (e) {
+      var btn = e.target.closest("button[data-h]");
+      if (!btn) return;
+      renderHorizonTabs(btn.getAttribute("data-h"));
+      renderProj(btn.getAttribute("data-h"));
+    };
+  }
+
+  renderHoldings();
+  renderRunningChart();
+  renderYearTabs("2026");
+  renderMonths("2026");
+  renderBars("tax-years", TAX_YEARS);
+  renderBars("div-years", DIV_YEARS);
+  renderHorizonTabs("5");
+  renderProj("5");
+
+  (function () {
+    function checkSiteVersion() {
+      if (window.__versionCheckBusy) return;
+      window.__versionCheckBusy = true;
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) {
+          var v = data && data.version ? String(data.version) : "";
+          if (!v || v === SITE_VERSION) return;
+          var key = "site-reload-" + v;
+          try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+          var params = new URLSearchParams(location.search);
+          if (params.get("v") === v) return;
+          try { sessionStorage.setItem(key, "1"); } catch (e) {}
+          params.set("v", v);
+          var q = params.toString();
+          location.replace(location.pathname + (q ? "?" + q : "") + location.hash);
+        })
+        .catch(function () {})
+        .then(function () { window.__versionCheckBusy = false; });
+    }
+    checkSiteVersion();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkSiteVersion();
+    });
+    window.addEventListener("pageshow", checkSiteVersion);
+
+    function showCopied(el) {
+      if (!el) return;
+      el.textContent = "Link copied";
+      setTimeout(function () { el.textContent = ""; }, 2000);
+    }
+    function copyPageUrl(status) {
+      var ok = function () { showCopied(status); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(ok).catch(function () {
+          try {
+            var t = document.createElement("textarea");
+            t.value = PAGE_URL; t.setAttribute("readonly", "");
+            t.style.position = "fixed"; t.style.left = "-9999px";
+            document.body.appendChild(t); t.select();
+            document.execCommand("copy"); document.body.removeChild(t);
+            ok();
+          } catch (e) {}
+        });
+      } else {
+        try {
+          var t = document.createElement("textarea");
+          t.value = PAGE_URL; t.setAttribute("readonly", "");
+          t.style.position = "fixed"; t.style.left = "-9999px";
+          document.body.appendChild(t); t.select();
+          document.execCommand("copy"); document.body.removeChild(t);
+          ok();
+        } catch (e) {}
+      }
+    }
+    document.querySelectorAll("[data-share]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var status = btn.closest(".share-bar") && btn.closest(".share-bar").querySelector("[data-share-status]");
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: PAGE_URL }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyPageUrl(status);
+          });
+        } else {
+          copyPageUrl(status);
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
