@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Stocks ISA figures: what the account is worth, what is in it, money paid in each month, and an illustration of future value. Figures as at 30 November 2026.">
+  <meta name="description" content="Rich's and Liz's Stocks ISA figures, shown separately and combined. Rich's figures are as at 30 November 2026. Liz's figures are as at 4 December 2026.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Stocks ISA">
@@ -105,7 +105,7 @@
       padding: 1.05rem 1.05rem 1.1rem;
       margin-bottom: 0.9rem;
     }
-    section.panel[id] { scroll-margin-top: 0.8rem; }
+    section.panel[id], .account-intro[id] { scroll-margin-top: 0.8rem; }
     .panel-head { margin: 0 0 0.85rem; }
     .panel-head h2 {
       margin: 0;
@@ -374,27 +374,69 @@
     .share-url { margin: 0.5rem 0 0; font-size: 0.78rem; word-break: break-all; }
     .share-status { min-height: 1.2em; margin: 0.2rem 0 0; font-weight: 700; color: var(--up); }
     .small-print { font-size: 0.82rem; }
+    .account-intro {
+      margin: 0.15rem 0 0.75rem;
+    }
+    .account-intro h2 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      color: var(--green-deep);
+      margin: 0 0 0.2rem;
+    }
+    .as-at {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
   <div class="page">
     <header class="hero">
       <h1>Stocks ISA</h1>
-      <p class="lede">A clearer view of what the account is worth, what is in it, how money has gone in each month, and an illustration of what it could look like with £250 a month.</p>
+      <p class="lede">A clearer view of Rich's and Liz's Stocks ISAs: what each account is worth, what is in them, and a combined total. Rich's figures are as at 30 November 2026. Liz's figures are as at 4 December 2026.</p>
       <nav class="jump" aria-label="On this page">
-        <a href="#picture-now">The picture now</a>
-        <a href="#holdings">What is in it</a>
+        <a href="#combined">Combined</a>
+        <a href="#rich">Rich's ISA</a>
+        <a href="#liz">Liz's ISA</a>
         <a href="#each-month">Each month</a>
-        <a href="#year-by-year">Year by year</a>
         <a href="#projection">What it could look like</a>
         <a href="#calculator">Compound calculator</a>
         <a href="#withdrawal">Withdrawal calculator</a>
       </nav>
     </header>
 
+    <section class="panel" id="combined">
+      <div class="panel-head"><h2>Combined</h2></div>
+      <p>Together the two accounts were worth £51,699.93. That figure adds Rich's value on 30 November 2026 to Liz's value on 4 December 2026, so it is not a snapshot from the same day.</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="l">Combined value</div>
+          <div class="n">£51,699.93</div>
+          <div class="d">Rich £39,079.42 plus Liz £12,620.51</div>
+        </div>
+        <div class="metric">
+          <div class="l">Combined money in</div>
+          <div class="n">£30,416.71</div>
+          <div class="d">Rich £20,258.00 net, after money taken out, plus Liz £10,158.71</div>
+        </div>
+        <div class="metric">
+          <div class="l">Combined gain</div>
+          <div class="n up">£21,283.22</div>
+          <div class="d">Rich £18,821.42 plus Liz £2,461.80</div>
+        </div>
+      </div>
+      <p class="note">The predictions and calculators further down are for Rich's account only.</p>
+    </section>
+
+    <div class="account-intro" id="rich">
+      <h2>Rich's ISA</h2>
+      <p class="as-at">Figures as at 30 November 2026.</p>
+    </div>
+
     <section class="panel" id="picture-now">
       <div class="panel-head"><h2>The picture now</h2></div>
-      <p>The account was worth £39,079.42 on 30 November 2026, which is £18,821.42 more than the £20,258.00 paid in, after money taken out.</p>
+      <p>Rich's account was worth £39,079.42 on 30 November 2026, which is £18,821.42 more than the £20,258.00 paid in, after money taken out.</p>
       <div class="metrics">
         <div class="metric">
           <div class="l">Worth now</div>
@@ -1038,7 +1080,7 @@
       </article>
       </div>
       </div>
-      <p class="note">In December 2024, £287 was paid in and taken out again two minutes later, so it cancels out. In July 2025, £7,850 was taken out and later used in a separate household Stocks ISA, which is why the running total drops that month. That other account is not included in the figures on this page. The 2026 figures run to 30 November.</p>
+      <p class="note">In December 2024, £287 was paid in and taken out again two minutes later, so it cancels out. In July 2025, £7,850 was taken out and later used in Liz's Stocks ISA, which is why the running total in this section drops that month. Liz's account is shown separately below. The 2026 figures in this section run to 30 November.</p>
     </section>
 
     <section class="panel" id="year-by-year">
@@ -1063,7 +1105,7 @@
 
     <section class="panel" id="projection">
       <div class="panel-head"><h2>What it could look like</h2></div>
-      <p>This starts from the 30 November 2026 value of £39,079.42 and adds a planned £250 at the start of each month from December 2026, with the pot then growing over the month. The 26.3% figure is the past yearly rate on this account: it is the rate that, given the dates money went in and came out since 28 February 2023, grows those amounts to today’s value. The 5% to 15% figures are plain comparison rates, not rates taken from the account. Choose a time period below.</p>
+      <p>This starts from Rich's 30 November 2026 value of £39,079.42 and adds a planned £250 at the start of each month from December 2026, with the pot then growing over the month. The 26.3% figure is the past yearly rate on this account: it is the rate that, given the dates money went in and came out since 28 February 2023, grows those amounts to today’s value. The 5% to 15% figures are plain comparison rates, not rates taken from the account. Choose a time period below.</p>
       <div class="segments" id="horizon-tabs" role="group" aria-label="Choose a time period">
       <button type="button" data-h="1" aria-pressed="false">1 year</button>
       <button type="button" data-h="5" aria-pressed="true">5 years</button>
@@ -1454,13 +1496,78 @@
       </div>
     </section>
 
+
+    <section class="panel" id="liz">
+      <div class="panel-head"><h2>Liz's ISA</h2></div>
+      <p>Liz's account was worth £12,620.51 on 4 December 2026, which is £2,461.80 more than the £10,158.71 put in. It is invested in Vanguard S&amp;P 500 Acc (VUAG).</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="l">Worth now</div>
+          <div class="n">£12,620.51</div>
+          <div class="d">As at 4 December 2026</div>
+        </div>
+        <div class="metric">
+          <div class="l">Total put in</div>
+          <div class="n">£10,158.71</div>
+          <div class="d">Including £1,605.00 already in before 31 May 2025</div>
+        </div>
+        <div class="metric">
+          <div class="l">Gain</div>
+          <div class="n up">£2,461.80</div>
+          <div class="d">24.2% of the money put in</div>
+        </div>
+        <div class="metric">
+          <div class="l">Paid in since 31 May 2025</div>
+          <div class="n">£8,553.71</div>
+          <div class="d">£300.00 of this is in the 2026/27 tax year so far</div>
+        </div>
+      </div>
+      <h3 class="sub">What is in it</h3>
+      <p class="caption">Values as at 4 December 2026.</p>
+      <article class="holding">
+        <div class="holding-name">Vanguard S&amp;P 500 Acc (VUAG)</div>
+        <dl class="holding-facts">
+          <div><dt>Value</dt><dd>£12,620.51</dd></div>
+          <div><dt>Profit / loss</dt><dd class="up">£2,461.80 · +24.2%</dd></div>
+          <div><dt>Units</dt><dd>115.5724</dd></div>
+          <div><dt>Price</dt><dd>£109.20</dd></div>
+          <div><dt>Average price</dt><dd>£87.90</dd></div>
+        </dl>
+      </article>
+      <h3 class="sub">Paid in each month</h3>
+      <p class="caption">These are the months with a payment from 31 May 2025 to 4 December 2026. £1,605.00 was already in the account before then, so it is not in the list.</p>
+      <div>
+        <div class="wd-year"><span class="lbl">June 2025</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">July 2025</span><span class="amt">£7,900.00</span></div>
+        <div class="wd-year"><span class="lbl">August 2025</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">September 2025</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">November 2025</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">December 2025</span><span class="amt">£53.71</span></div>
+        <div class="wd-year"><span class="lbl">January 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">February 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">May 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">June 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">July 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">August 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">October 2026</span><span class="amt">£50.00</span></div>
+        <div class="wd-year"><span class="lbl">November 2026</span><span class="amt">£50.00</span></div>
+      </div>
+      <p class="note">There is no payment recorded in October 2025, March, April or September 2026, or in early December 2026. The £7,900 in July 2025 includes the £7,850 that came from Rich's ISA that month, plus a £50 payment.</p>
+      <h3 class="sub">Paid in by UK tax year</h3>
+      <div>
+        <div class="tax-row"><span class="lbl">2025/26</span><div class="mini-bar" aria-hidden="true"><span style="width:100.00%"></span></div><span class="amt">£8,253.71</span></div>
+        <div class="tax-row"><span class="lbl">2026/27</span><div class="mini-bar" aria-hidden="true"><span style="width:3.63%"></span></div><span class="amt">£300.00</span></div>
+      </div>
+      <p class="note">The 2025/26 figure only starts from 31 May 2025, so it is not a full tax year. The 2026/27 figure is the £300 paid in so far, to 4 December 2026. These totals do not include the £1,605.00 already in the account before 31 May 2025.</p>
+    </section>
+
     <section class="panel" id="about">
       <div class="panel-head"><h2>About these figures</h2></div>
-      <p>Figures as at 30 Nov 2026, from Trading 212 statements. A separate household Stocks ISA, invested in Vanguard S&amp;P 500 Acc, was worth £12,635.59 on 31 October 2026. It is not included in the figures on this page.</p>
+      <p>Rich's figures are as at 30 November 2026, and Liz's are as at 4 December 2026, from Trading 212 statements. The combined total adds those two figures, which are not from the same day. The predictions and calculators are for Rich's account only.</p>
     </section>
 
     <footer>
-      <p>Figures as at 30 November 2026, from Trading 212 statements.</p>
+      <p>Rich's figures as at 30 November 2026. Liz's figures as at 4 December 2026. From Trading 212 statements.</p>
       <div class="share-bar">
         <div class="share-actions">
           <button type="button" class="share-btn" data-share>Share this page</button>
@@ -1473,7 +1580,7 @@
   </div>
 
   <script>
-  var SITE_VERSION = "2026-12-01-1";
+  var SITE_VERSION = "2026-12-05-1";
   var PAGE_URL = "https://kk544nmsbt-sudo.github.io/stocks-isa/";
 
   function gbp(n) {
